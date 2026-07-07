@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElectroWave - Store</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <style>
+        /* Estilos específicos para catálogo y carrito biónico */
+        .contenedor-tienda { display: flex; max-width: 1200px; margin: 2rem auto; padding: 0 1rem; gap: 2rem; }
+        .seccion-productos { flex: 3; }
+        .grid-productos { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; }
+        .card-producto { background: var(--blanco); border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); transition: transform 0.3s; }
+        .card-producto:hover { transform: translateY(-5px); }
+        .card-producto img { width: 100%; height: 200px; object-fit: cover; }
+        .info-producto { padding: 1.5rem; }
+        .info-producto h3 { margin-bottom: 0.5rem; font-size: 1.25rem; }
+        .info-producto p { color: #64748b; font-size: 0.9rem; height: 40px; overflow: hidden; margin-bottom: 1rem; }
+        .precio-producto { font-size: 1.4rem; font-weight: 800; color: var(--secundario); margin-bottom: 1rem; }
+        .btn-agregar { background: var(--primario); color: var(--blanco); border: none; width: 100%; padding: 0.75rem; border-radius: 8px; font-weight: bold; cursor: pointer; transition: background 0.2s; }
+        .btn-agregar:hover { background: var(--secundario); }
+
+        /* Barra Lateral del Carrito */
+        .seccion-carrito { flex: 1; background: var(--blanco); padding: 1.5rem; border-radius: 12px; border: 1px solid #e2e8f0; height: fit-content; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05); }
+        .seccion-carrito h2 { border-bottom: 2px solid #f1f5f9; padding-bottom: 0.75rem; margin-bottom: 1rem; font-size: 1.4rem; }
+        .item-carrito { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px dashed #e2e8f0; }
+        .item-carrito h4 { font-size: 0.95rem; }
+        .total-contenedor { font-size: 1.25rem; font-weight: 800; display: flex; justify-content: space-between; margin-top: 1.5rem; padding-top: 1rem; border-top: 2px solid #f1f5f9; }
+        
+        /* Modal de Pago */
+        .modal-pago { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.6); justify-content: center; align-items: center; z-index: 100; }
+        .modal-contenido { background: var(--blanco); padding: 2.5rem; border-radius: 12px; width: 100%; max-width: 450px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">⚡ Electro<span>Wave</span></div>
+        <div class="nav-links" id="menu-navegacion">
+            <a href="index.html" class="active">Inicio</a>
+            <a href="login.html" id="link-login">Iniciar Sesión</a>
+            <a href="registro.html" id="link-registro" class="btn-nav-registro">Registrarse</a>
+        </div>
+    </nav>
+
+    <div class="carrusel-contenedor">
+        <div class="carrusel-slide active">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1200&auto=format&fit=crop" alt="Gaming Setup">
+            <div class="carrusel-texto">
+                <h2>Smart Living & Advanced Gaming Hub</h2>
+                <p>Consolas de última generación y pantallas con tecnología OLED inmersiva.</p>
+            </div>
+        </div>
+        <div class="carrusel-slide">
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1200&auto=format&fit=crop" alt="Smartphones">
+            <div class="carrusel-texto">
+                <h2>Celulares Inteligentes de Gama Alta</h2>
+                <p>Descubre el verdadero poder tecnológico en la palma de tu mano.</p>
+            </div>
+        </div>
+        <button class="carrusel-btn prev" onclick="cambiarSlide(-1)">&#10094;</button>
+        <button class="carrusel-btn next" onclick="cambiarSlide(1)">&#10095;</button>
+    </div>
+
+    <div class="contenedor-tienda" id="panel-admin" style="display: none; margin-bottom: 0; padding-bottom: 0;">
+        <div style="background: #1e293b; color: white; padding: 2rem; border-radius: 12px; width: 100%; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+            <h2 style="color: #3b82f6; margin-bottom: 1rem;">🛠️ Panel de Control (Administrador)</h2>
+            <p style="color: #94a3b8; margin-bottom: 1.5rem;">Agrega nuevos artículos tecnológicos directamente a la base de datos.</p>
+            
+            <form id="form-nuevo-producto" onsubmit="guardarProductoBD(event)" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; align-items: flex-end;">
+                <div>
+                    <label style="display:block; margin-bottom:.5rem; font-size:.9rem;">Nombre del Producto</label>
+                    <input type="text" id="admin-nombre" placeholder="Ej. Nintendo Switch Lite" style="width:100%; padding:.75rem; border-radius:6px; border:1px solid #475569; background:#0f172a; color:white;" required>
+                </div>
+                <div>
+                    <label style="display:block; margin-bottom:.5rem; font-size:.9rem;">Descripción</label>
+                    <input type="text" id="admin-descripcion" placeholder="Ej. Consola portátil de 5.5 pulgadas" style="width:100%; padding:.75rem; border-radius:6px; border:1px solid #475569; background:#0f172a; color:white;" required>
+                </div>
+                <div>
+                    <label style="display:block; margin-bottom:.5rem; font-size:.9rem;">Precio ($)</label>
+                    <input type="number" step="0.01" id="admin-precio" placeholder="199.99" style="width:100%; padding:.75rem; border-radius:6px; border:1px solid #475569; background:#0f172a; color:white;" required>
+                </div>
+                <div>
+                    <label style="display:block; margin-bottom:.5rem; font-size:.9rem;">URL de la Imagen</label>
+                    <input type="url" id="admin-imagen" placeholder="https://images.unsplash.com/..." style="width:100%; padding:.75rem; border-radius:6px; border:1px solid #475569; background:#0f172a; color:white;" required>
+                </div>
+                <div>
+                    <label style="display:block; margin-bottom:.5rem; font-size:.9rem;">Categoría</label>
+                    <select id="admin-categoria" style="width:100%; padding:.75rem; border-radius:6px; border:1px solid #475569; background:#0f172a; color:white;" required>
+                        <option value="consolas">Consolas</option>
+                        <option value="celulares">Celulares</option>
+                        <option value="tv">Smart TV</option>
+                        <option value="laptops">Laptops & PC</option>
+                        <option value="audio">Audio & Sonido</option>
+                        <option value="accesorios">Accesorios Gaming</option>
+                    </select>
+                </div>
+                <button type="submit" style="background:#10b981; color:white; font-weight:bold; padding:.75rem; border:none; border-radius:6px; cursor:pointer; transition:.2s;">
+                    🚀 Guardar en BD
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="contenedor-tienda">
+        <div class="seccion-productos">
+            <h2 style="margin-bottom: 1.5rem; font-size: 1.8rem;">🔥 Productos Disponibles</h2>
+            <div class="grid-productos" id="contenedor-productos"></div>
+        </div>
+
+        <div class="seccion-carrito">
+            <h2>🛒 Tu Carrito</h2>
+            <div id="elementos-carrito">
+                <p style="color: #94a3b8; text-align: center; padding: 1rem;">El carrito está vacío.</p>
+            </div>
+            <div class="total-contenedor">
+                <span>Total:</span>
+                <span id="precio-total">$0.00</span>
+            </div>
+            <button class="btn-auth btn-login" style="margin-top: 1.5rem;" onclick="abrirPasarelaPago()">Proceder al Pago</button>
+        </div>
+    </div>
+
+    <div class="modal-pago" id="checkout-pago">
+        <div class="modal-contenido auth-card" style="max-width: 500px; width: 90%;">
+            <h2 style="margin-bottom: 1rem;">💳 Forma de Pago</h2>
+            <p style="margin-bottom: 1.5rem; color: #455975;">Simulador seguro de transacciones de ElectroWave</p>
+            
+            <form id="formulario-pago" onsubmit="procesarTransaccion(event)">
+                <div class="grupo-input">
+                    <label>Correo Electrónico</label>
+                    <input type="email" placeholder="Tucorreo@gmail.com" required>
+                </div>
+                
+                <div class="grupo-input">
+                    <label>Número de Tarjeta</label>
+                    <input type="text" placeholder="4000 1234 5678 9010" maxlength="19" oninput="formatearTarjeta(this)" required>
+                </div>
+                
+                <div class="fila-tres-columnas">
+                    <div class="grupo-input">
+                        <label>Vencimiento</label>
+                        <input type="text" placeholder="MM/AA" maxlength="5" oninput="formatearExpiracion(this)" required>
+                    </div>
+                    <div class="grupo-input">
+                        <label>Código seguridad</label>
+                        <input type="password" placeholder="CVC" maxlength="4" required>
+                    </div>
+                    <div class="grupo-input">
+                        <label>País</label>
+                        <select required>
+                            <option value="" disabled selected>Selecciona...</option>
+                            <option value="NI">Nicaragua</option>
+                            <option value="CR">Costa Rica</option>
+                            <option value="HN">Honduras</option>
+                            <option value="SV">El Salvador</option>
+                            <option value="GT">Guatemala</option>
+                            <option value="PA">Panamá</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-auth" style="background: var(--exito); width: 100%; padding: 0.75rem; border-radius: 8px; font-weight: bold; margin-bottom: 0.5rem;">Confirmar Pago Seguro</button>
+                <button type="button" class="btn-auth" style="background: var(--error); width: 100%; padding: 0.75rem; border-radius: 8px; font-weight: bold;" onclick="cerrarPasarelaPago()">Cancelar</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // --- CONTROL DEL CARRUSEL ---
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.carrusel-slide');
+        function mostrarSlide(index) {
+            if (index >= slides.length) slideIndex = 0;
+            if (index < 0) slideIndex = slides.length - 1;
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[slideIndex].classList.add('active');
+        }
+        function cambiarSlide(dir) { slideIndex += dir; mostrarSlide(slideIndex); }
+        setInterval(() => cambiarSlide(1), 5000);
+
+        // --- SISTEMA DEL CARRITO Y COMPRAS ---
+        let carrito = [];
+        const API_PRODUCTOS = 'http://127.0.0.1:3000/api/productos';
+
+        // Cargar productos de MySQL
+        async function cargarCatalogo(){
+            try {
+                const res = await fetch(API_PRODUCTOS);
+                const productos = await res.json();
+                const contenedor = document.getElementById('contenedor-productos');
+                contenedor.innerHTML = '';
+
+                // Obtenemos el rol del usuario actual para saber si es admin
+                const usuarioRol = localStorage.getItem('usuario_rol');
+
+                productos.forEach(prod =>{
+                    let botonEliminarAdmin ='';
+                    if (usuarioRol === 'admin'){
+                        botonEliminarAdmin = `
+                        <button class="btn-premium-pago error" style="margin-top: 0.5rem; padding: 0.5rem; font-size: 0.85rem;" onclick="eliminarProductoBD(${prod.id})">
+                            🗑️ Eliminar Producto
+                        </button>
+                        `; 
+                    }
+
+                    contenedor.innerHTML += `
+                    <div class="card-producto" id="producto-card-${prod.id}">
+                        <img src="${prod.imagen}" alt="${prod.nombre}">
+                        <div class="info-producto">
+                            <h3>${prod.nombre}</h3>
+                            <p>${prod.descripcion}</p>
+                            <div class="precio-producto">$${prod.precio}</div>
+                            <button class="btn-agregar" onclick="agregarAlCarrito(${prod.id}, '${prod.nombre}', ${prod.precio})">
+                                Añadir al carrito
+                            </button>
+                            ${botonEliminarAdmin}
+                        </div>
+                    </div>
+                `;
+                })
+            } catch(err) {
+                console.error('Error al cargar productos:', err);
+            }
+        }
+
+        function agregarAlCarrito(id, nombre, precio) {
+            const existe = carrito.find(item => item.id === id);
+            if (existe) {
+                existe.cantidad++;
+            } else {
+                carrito.push({ id, nombre, precio, cantidad: 1 });
+            }
+            actualizarInterfazCarrito();
+        }
+
+        function actualizarInterfazCarrito() {
+            const contenedor = document.getElementById('elementos-carrito');
+            const totalTxt = document.getElementById('precio-total');
+            
+            if (carrito.length === 0) {
+                contenedor.innerHTML = '<p style="color: #94a3b8; text-align: center; padding: 1rem;">El carrito está vacío.</p>';
+                totalTxt.innerText = '$0.00';
+                return;
+            }
+
+            contenedor.innerHTML = '';
+            let total = 0;
+
+            carrito.forEach(item => {
+                total += item.precio * item.cantidad;
+                contenedor.innerHTML += `
+                    <div class="item-carrito">
+                        <div>
+                            <h4>${item.nombre}</h4>
+                            <small style="color: #64748b;">$${item.precio} x ${item.cantidad}</small>
+                        </div>
+                        <span style="font-weight: bold;">$${(item.precio * item.cantidad).toFixed(2)}</span>
+                    </div>
+                `;
+            });
+            totalTxt.innerText = `$${total.toFixed(2)}`;
+        }
+
+        // --- MANEJO DE PASARELA DE PAGO ---
+        function abrirPasarelaPago() {
+            if (carrito.length === 0) {
+                alert('Añade al menos un producto tecnológico al carrito antes de pagar.');
+                return;
+            }
+            document.getElementById('checkout-pago').style.display = 'flex';
+        }
+
+        function cerrarPasarelaPago() {
+            document.getElementById('checkout-pago').style.display = 'none';
+        }
+
+        // --- PROCESAR TRANSACCIÓN REAL EN LA BASE DE DATOS ---
+        async function procesarTransaccion(e) {
+            e.preventDefault();
+
+            let totalCompra = carrito.reduce((sum, item) => sum + (item.precio * item.cantidad), 0);
+            
+            const datosCompra = {
+                correo: e.target.querySelector('input[type="email"]').value,
+                total: totalCompra,
+                items: carrito
+            };
+
+            try {
+                const respuesta = await fetch('http://127.0.0.1:3000/api/ventas', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(datosCompra)
+                });
+
+                const resultado = await respuesta.json();
+
+                if (respuesta.ok) {
+                    alert(`⚡ ¡Transacción Procesada de Forma Exitosa!\n🟩 ${resultado.mensaje}`);
+                    carrito = [];
+                    actualizarInterfazCarrito();
+                    cerrarPasarelaPago();
+                    e.target.reset();
+                } else {
+                    alert('❌ Error al procesar: ' + resultado.error);
+                }
+            } catch (err) {
+                console.error('Error al conectar con el servicio de ventas:', err);
+                alert('❌ El servidor de pagos no responde.');
+            }
+        }
+
+        // Detectar sesión activa al cargar
+        window.onload = () => {
+            cargarCatalogo();
+            const usuarioNombre = localStorage.getItem('usuario_nombre');
+            const usuarioRol = localStorage.getItem('usuario_rol');
+            const panelAdmin = document.getElementById('panel-admin');
+
+            if (usuarioNombre) {
+                document.getElementById('menu-navegacion').innerHTML = `
+                    <a href="index.html" class="active">Inicio</a>
+                    <span style="color: #3b82f6; font-weight: bold; margin-left: 1.5rem;">👋 Hola, ${usuarioNombre}</span>
+                    <a href="#" onclick="localStorage.clear(); location.reload();" style="color: #ef4444; margin-left: 1rem;">Salir</a>
+                `;
+            }
+
+            if (usuarioRol === 'admin') {
+                panelAdmin.style.display = 'flex';
+            } else {
+                panelAdmin.style.display = 'none';
+            }
+        };
+
+        // --- FUNCIÓN ADMINISTRADORA PARA INSERTAR EN MYSQL ---
+        async function guardarProductoBD(e) {
+            e.preventDefault();
+
+            const nuevoProducto = {
+                nombre: document.getElementById('admin-nombre').value,
+                descripcion: document.getElementById('admin-descripcion').value,
+                precio: parseFloat(document.getElementById('admin-precio').value),
+                imagen: document.getElementById('admin-imagen').value,
+                categoria: document.getElementById('admin-categoria').value,
+                stock: 18
+            };
+
+            try {
+                const respuesta = await fetch(API_PRODUCTOS, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(nuevoProducto)
+                });
+
+                const resultado = await respuesta.json();
+
+                if (respuesta.ok) {
+                    alert('🟩 ' + resultado.mensaje);
+                    document.getElementById('form-nuevo-producto').reset(); 
+                    cargarCatalogo(); 
+                } else {
+                    alert('❌ Error: ' + resultado.error);
+                }
+            } catch (err) {
+                console.error('Error al insertar producto:', err);
+                alert('❌ No se pudo conectar con el servidor.');
+            }
+        }
+        
+        // --- FUNCIÓN UNIFICADA PARA ELIMINAR DE MYSQL ---
+        async function eliminarProductoBD(id) {
+            const confirmar = confirm("⚠️ ¿Estás completamente seguro de que deseas eliminar este producto del catálogo?");
+            if (!confirmar) return;
+
+            try {
+                const respuesta = await fetch(`${API_PRODUCTOS}/${id}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const resultado = await respuesta.json();
+
+                if (respuesta.ok) {
+                    alert('🟩 ' + (resultado.mensaje || 'Producto eliminado exitosamente.'));
+                    cargarCatalogo(); 
+                } else {
+                    alert('❌ Error del servidor: ' + resultado.error);
+                }
+            } catch (err) {
+                console.error('Error al conectar con la API para eliminar:', err);
+                alert('❌ No se pudo conectar con el servidor para eliminar el artículo.');
+            }
+        }   
+
+        // --- FORMATOS DE INPUT ---
+        function formatearTarjeta(input){
+            let valor = input.value.replace(/\D/g, '');
+            let valorFormateado = valor.match(/.{1,4}/g);
+
+            if (valorFormateado){
+                input.value = valorFormateado.join(' ');
+            } else {
+                input.value = '';
+            }
+        }
+
+        function formatearExpiracion(input){
+            let valor = input.value.replace(/\D/g, '');
+            if (valor.length > 2){
+                input.value = valor.substring(0,2) + '/' + valor.substring(2,4);
+            } else {
+                input.value = valor;
+            }
+        }
+    </script>
+</body>
+</html>

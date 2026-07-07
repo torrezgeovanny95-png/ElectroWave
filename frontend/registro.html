@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElectroWave - Registro</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="auth-pagina">
+
+    <div class="auth-card">
+        <h2>⚡ Crear Cuenta</h2>
+        <p>Únete a ElectroWave y obtén los mejores electrodomésticos</p>
+
+        <div id="mensaje-error" class="alerta alerta-error"></div>
+        <div id="mensaje-exito" class="alerta alerta-exito"></div>
+
+        <form id="formulario-registro">
+            <div class="grupo-input">
+                <label for="nombre">Nombre Completo</label>
+                <input type="text" id="nombre" placeholder="Tu nombre" required>
+            </div>
+            <div class="grupo-input">
+                <label for="email">Correo Electrónico</label>
+                <input type="email" id="email" placeholder="correo@gmail.com" required>
+            </div>
+            <div class="grupo-input">
+                <label for="contrasena">Contraseña</label>
+                <input type="password" id="contrasena" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn-auth">Registrarse</button>
+            
+            <p style="margin-top: 1.5rem; font-size: 0.85rem;">
+                ¿Ya tienes una cuenta? <a href="login.html" style="color: var(--secundario); text-decoration: none; font-weight: bold;">Inicia Sesión</a>
+            </p>
+        </form>
+    </div>
+
+    <script src="js/registro.js"></script>
+</body>
+</html>

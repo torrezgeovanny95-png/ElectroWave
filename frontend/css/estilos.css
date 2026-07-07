@@ -1,0 +1,531 @@
+/* ==========================================================================
+   CONFIGURACIÓN GENERAL Y VARIABLES
+   ========================================================================== */
+:root {
+    --primario: #0f172a;      /* Azul oscuro premium */
+    --secundario: #3b82f6;    /* Azul eléctrico */
+    --exito: #10b981;         /* Verde esmeralda */
+    --error: #ef4444;         /* Rojo coral */
+    --fondo: #f8fafc;         /* Gris claro moderno */
+    --blanco: #ffffff;
+    
+    /* Variables de la tienda ElectroWave */
+    --bg-principal: #0f172a;
+    --bg-card: #1e293b;
+    --border-color: #334155;
+    --texto-mutado: #94a3b8;
+    --azul-electric: #3b82f6;
+    --verde-exito: #10b981;
+    --verde-hover: #059669;
+    --rojo-error: #ef4444;
+    --rojo-hover: #dc2626;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--fondo);
+    color: var(--primario);
+}
+
+/* --- NAVBAR --- */
+.navbar {
+    background-color: var(--primario);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    color: var(--blanco);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.logo span {
+    color: var(--secundario);
+}
+
+.nav-links a {
+    color: var(--blanco);
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--secundario);
+}
+
+.btn-nav-registro {
+    background-color: var(--secundario);
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+}
+
+/* --- CARRUSEL DINÁMICO --- */
+.carrusel-contenedor {
+    position: relative;
+    max-width: 1200px;
+    height: 450px;
+    margin: 2rem auto;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+}
+
+.carrusel-slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.carrusel-slide.active {
+    display: block;
+}
+
+.carrusel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.carrusel-texto {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    color: var(--blanco);
+    padding: 2.5rem 2rem 1.5rem 2rem;
+}
+
+.carrusel-texto h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.carrusel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(255,255,255,0.7);
+    border: none;
+    padding: 1rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background 0.3s;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carrusel-btn:hover {
+    background-color: var(--blanco);
+}
+
+.carrusel-btn.prev { left: 1rem; }
+.carrusel-btn.next { right: 1rem; }
+
+/* --- FORMULARIOS DE AUTENTICACIÓN --- */
+.auth-pagina {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 85vh;
+}
+
+.auth-card {
+    background-color: var(--blanco);
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    max-width: 420px;
+    border: 1px solid #e2e8f0;
+}
+
+.auth-card h2 {
+    color: var(--primario);
+    text-align: center;
+    margin-bottom: 0.5rem;
+    font-size: 1.75rem;
+}
+
+.auth-card p {
+    color: #64748b;
+    text-align: center;
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+}
+
+.grupo-input {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.25rem;
+}
+
+.grupo-input label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 0.5rem;
+}
+
+.grupo-input input {
+    padding: 0.75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.grupo-input input:focus {
+    border-color: var(--secundario);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.btn-auth {
+    background-color: var(--exito);
+    color: var(--blanco);
+    width: 100%;
+    padding: 0.85rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-top: 0.5rem;
+}
+
+.btn-auth:hover {
+    background-color: #059669;
+}
+
+.btn-auth.btn-login {
+    background-color: var(--secundario);
+}
+
+.btn-auth.btn-login:hover {
+    background-color: #2563eb;
+}
+
+/* --- ALERTAS --- */
+.alerta {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    margin-bottom: 1.25rem;
+    display: none;
+    font-weight: 500;
+}
+
+.alerta-error {
+    background-color: #fef2f2;
+    color: var(--error);
+    border: 1px solid #fee2e2;
+}
+
+.alerta-exito {
+    background-color: #f0fdf4;
+    color: var(--exito);
+    border: 1px solid #bbf7d0;
+}
+
+/* ==========================================================================
+    SECCIÓN DE TIENDA ELECTROWAVE (CATÁLOGO Y CARRITO)
+   ========================================================================== */
+
+/* Contenedor principal de la tienda */
+.contenedor-tienda {
+    display: flex;
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    gap: 2rem;
+}
+
+.seccion-productos {
+    flex: 3;
+}
+
+.grid-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+/* Tarjetas de producto estilizadas */
+.card-producto {
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-producto:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(59, 130, 246, 0.15);
+    border-color: rgba(59, 130, 246, 0.3);
+}
+
+.card-producto img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.card-producto:hover img {
+    transform: scale(1.03);
+}
+
+.info-producto {
+    padding: 1.5rem;
+}
+
+.info-producto h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.25rem;
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.info-producto p {
+    color: #64748b;
+    font-size: 0.9rem;
+    height: 40px;
+    overflow: hidden;
+    margin-bottom: 1.2rem;
+    line-height: 1.4;
+}
+
+.precio-producto {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #2563eb;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+}
+
+/* Botones del catálogo */
+.btn-agregar {
+    background: var(--azul-electric);
+    color: #ffffff;
+    border: none;
+    width: 100%;
+    padding: 0.85rem;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+.btn-agregar:hover {
+    background: #1d4ed8;
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35);
+    transform: translateY(-1px);
+}
+
+/* Barra lateral del carrito */
+.seccion-carrito {
+    flex: 1;
+    background: #ffffff;
+    padding: 1.75rem;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    height: fit-content;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+.seccion-carrito h2 {
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.25rem;
+    font-size: 1.4rem;
+    color: #0f172a;
+}
+
+.item-carrito {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px dashed #e2e8f0;
+}
+
+.item-carrito h4 {
+    font-size: 0.95rem;
+    color: #334155;
+}
+
+.total-contenedor {
+    font-size: 1.35rem;
+    font-weight: 800;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 2px solid #f1f5f9;
+    color: #0f172a;
+}
+
+/* ==========================================================================
+    MODAL DE PAGO (PASARELA PREMIUM )
+   ========================================================================== */
+.modal-pago {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.6); 
+    backdrop-filter: blur(8px);        
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.modal-contenido {
+    background-color: #0f172a !important; 
+    color: #ffffff !important;
+    padding: 2.5rem;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 480px;
+    border: 1px solid #334155;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.modal-contenido h2 {
+    color: #3b82f6 !important;
+    font-weight: 800;
+    font-size: 1.8rem;
+    margin-bottom: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.modal-contenido p {
+    color: #94a3b8 !important; 
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+}
+
+/* Contenedores de Inputs dentro del Modal */
+.modal-contenido .grupo-input {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-contenido .grupo-input label {
+    display: block;
+    margin-bottom: 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #cbd5e1 !important; 
+    text-transform: uppercase;
+    letter-spacing: 0.75px;
+}
+
+/* Todos los controles de entrada (Inputs y Selects) Unificados */
+.modal-contenido .grupo-input input,
+.modal-contenido .grupo-input select {
+    width: 100%; 
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    border: 1px solid #334155 !important;
+    background-color: #1e293b !important; 
+    color: #ffffff !important;            
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+    outline: none;
+}
+
+/* Efecto Focus Eléctrico */
+.modal-contenido .grupo-input input:focus,
+.modal-contenido .grupo-input select:focus {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+    background-color: #0f172a !important;
+}
+
+
+.fila-tres-columnas {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.fila-tres-columnas .grupo-input {
+    margin-bottom: 0; 
+}
+
+/* Botones de acción de la pasarela */
+.btn-premium-pago {
+    width: 100%;
+    padding: 0.9rem;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-bottom: 0.75rem;
+    color: #ffffff;
+}
+
+.btn-premium-pago.exito {
+    background: #10b981;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+}
+
+.btn-premium-pago.exito:hover {
+    background: #059669;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+}
+
+.btn-premium-pago.error {
+    background: #ef4444;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+}
+
+.btn-premium-pago.error:hover {
+    background: #dc2626;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+}
+
+/* Animación de entrada fluida */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+}
