@@ -3,35 +3,106 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ElectroWave - Login</title>
+    <title>ElectroWave - Autenticación</title>
     <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
 </head>
-<body class="auth-pagina">
+<body>
 
-    <div class="auth-card">
-        <h2>⚡ Iniciar Sesión</h2>
-        <p>Ingresa tus credenciales para acceder a ElectroWave</p>
-
-        <div id="mensaje-error" class="alerta alerta-error"></div>
-
-        <form id="formulario-login">
-            <div class="grupo-input">
-                <label for="email">Correo Electrónico</label>
-                <input type="email" id="email" placeholder="correo@gmail.com" required>
-            </div>
-            <div class="grupo-input">
-                <label for="contrasena">Contraseña</label>
-                <input type="password" id="contrasena" placeholder="••••••••" required>
-            </div>
-
-            <button type="submit" class="btn-auth btn-login">Ingresar</button>
+    <div class="auth-container" id="authContainer">
+        
+        <!-- CONTENEDOR DE FORMULARIOS -->
+        <div class="form-container">
             
-            <p style="margin-top: 1.5rem; font-size: 0.85rem;">
-                ¿No tienes cuenta? <a href="registro.html" style="color: var(--secundario); text-decoration: none; font-weight: bold;">Regístrate aquí</a>
-            </p>
-        </form>
+            <!-- FORMULARIO DE INICIAR SESIÓN -->
+            <form id="loginForm" class="form-panel login-panel">
+                <h2>Welcome Back</h2>
+                <p class="subtitle">Enter your details to continue.</p>
+
+                <div class="input-box">
+                    <span class="material-symbols-outlined icon">mail</span>
+                    <input type="email" placeholder="Email" required>
+                </div>
+
+                <div class="input-box">
+                    <span class="material-symbols-outlined icon">lock</span>
+                    <input type="password" placeholder="Password" required>
+                </div>
+
+                <div class="form-options">
+                    <label><input type="checkbox"> Remember me</label>
+                    <a href="#">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn-submit">Sign In</button>
+
+                <div class="separator">Or continue with</div>
+                <div class="social-login">
+                    <button type="button" class="social-btn">G</button>
+                    <button type="button" class="social-btn">f</button>
+                </div>
+            </form>
+
+            <!-- FORMULARIO DE REGISTRO (Oculto al inicio) -->
+            <form id="registerForm" class="form-panel register-panel">
+                <h2>Create Account</h2>
+                <p class="subtitle">It only takes a few seconds.</p>
+
+                <div class="input-box">
+                    <span class="material-symbols-outlined icon">person</span>
+                    <input type="text" placeholder="Full name" required>
+                </div>
+
+                <div class="input-box">
+                    <span class="material-symbols-outlined icon">mail</span>
+                    <input type="email" placeholder="you@example.com" required>
+                </div>
+
+                <div class="input-box">
+                    <span class="material-symbols-outlined icon">lock</span>
+                    <input type="password" placeholder="Password" required>
+                </div>
+
+                <button type="submit" class="btn-submit">Create account</button>
+            </form>
+
+        </div>
+
+        <!-- CONTENEDOR OVERLAY (EL DESLIZANTE) -->
+        <div class="overlay-container">
+            <div class="overlay-wrapper">
+                
+                <!-- Contenido visible cuando estás en Login -->
+                <div class="overlay-inner overlay-left">
+                    <h2>New around here?</h2>
+                    <p>Create an account and unlock the full experience.</p>
+                    <button class="btn-toggle" id="btnToRegister">Create account</button>
+                </div>
+
+                <!-- Contenido visible cuando estás en Registro -->
+                <div class="overlay-inner overlay-right">
+                    <h2>Already a member?</h2>
+                    <p>Sign in to and pick up right where you left off.</p>
+                    <button class="btn-toggle" id="btnToLogin">Sign In</button>
+                </div>
+
+            </div>
+        </div>
     </div>
 
-    <script src="js/login.js"></script>
+    <script>
+        const container = document.getElementById('authContainer');
+        const toRegisterBtn = document.getElementById('btnToRegister');
+        const toLoginBtn = document.getElementById('btnToLogin');
+
+        toRegisterBtn.addEventListener('click', () => {
+            container.classList.add('active');
+        });
+
+        toLoginBtn.addEventListener('click', () => {
+            container.classList.remove('active');
+        });
+    </script>
+
 </body>
 </html>
