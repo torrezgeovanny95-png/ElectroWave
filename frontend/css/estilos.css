@@ -1,88 +1,109 @@
-/* ==========================================================================
-   CONFIGURACIÓN GENERAL Y VARIABLES
-   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Rajdhani:wght@500;600;700&display=swap');
+
+/* Variables e Inicios */
+
 :root {
-    --primario: #0f172a;      /* Azul oscuro premium */
-    --secundario: #3b82f6;    /* Azul eléctrico */
-    --exito: #10b981;         /* Verde esmeralda */
-    --error: #ef4444;         /* Rojo coral */
-    --fondo: #f8fafc;         /* Gris claro moderno */
-    --blanco: #ffffff;
-    
-    /* Variables de la tienda ElectroWave */
-    --bg-principal: #0f172a;
-    --bg-card: #1e293b;
-    --border-color: #334155;
-    --texto-mutado: #94a3b8;
-    --azul-electric: #3b82f6;
-    --verde-exito: #10b981;
-    --verde-hover: #059669;
-    --rojo-error: #ef4444;
-    --rojo-hover: #dc2626;
+    /*Fondos*/
+    --bg-espacial: #060613;
+    --bg-tarjeta: #0b0b22;
+    --bg-input: #121235;
+    /*colores neón*/
+    --neon-cian: #00f0ff;
+    --neon-rosa: #ff007f;
+    --neon-verde: #39ff14;
+    --neon-rojo: #ff3333;
+    /*textos y bordes*/
+    --texto-principal: #ffffff;
+    --texto-mutado: #8a8ab8;
+    --border-futurista: rgba(0, 240, 255, 0.15);
 }
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Rajdhani', sans-serif; /* Tipografía limpia y técnica */
 }
 
 body {
-    background-color: var(--fondo);
-    color: var(--primario);
+    background-color: var(--bg-espacial);
+    color: var(--texto-principal);
+    min-height: 100vh;
+    background-image: radial-gradient(circle at 50% 50%, #111133 0%, #060613 100%);
 }
 
-/* --- NAVBAR --- */
+/* --- NAVBAR FUTURISTA --- */
 .navbar {
-    background-color: var(--primario);
-    padding: 1rem 2rem;
+    background-color: rgba(11, 11, 34, 0.85);
+    backdrop-filter: blur(12px); /* Efecto vidrio esmerilado */
+    padding: 1.2rem 2rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid var(--border-futurista);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
 .logo {
-    color: var(--blanco);
-    font-size: 1.5rem;
+    color: var(--texto-principal);
+    font-family: 'Orbitron', sans-serif; /* Tipografía estilo gamer/sci-fi */
+    font-size: 1.6rem;
     font-weight: 800;
-    letter-spacing: 0.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
 }
 
 .logo span {
-    color: var(--secundario);
+    color: var(--neon-rosa);
+    text-shadow: 0 0 10px rgba(255, 0, 127, 0.5);
 }
 
 .nav-links a {
-    color: var(--blanco);
+    color: var(--texto-mutated, #8a8ab8);
     text-decoration: none;
-    margin-left: 1.5rem;
-    font-weight: 500;
-    transition: color 0.3s;
+    margin-left: 1.8rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
 }
 
 .nav-links a:hover, .nav-links a.active {
-    color: var(--secundario);
+    color: var(--neon-cian);
+    text-shadow: 0 0 8px var(--neon-cian);
 }
 
 .btn-nav-registro {
-    background-color: var(--secundario);
-    padding: 0.5rem 1rem;
-    border-radius: 6px;
+    background: transparent;
+    border: 1px solid var(--neon-cian);
+    color: var(--neon-cian) !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 4px;
+    box-shadow: inset 0 0 8px rgba(0, 240, 255, 0.2);
+}
+.btn-nav-registro:hover {
+    background: var(--neon-cian) !important;
+    color: #000000 !important;
+    box-shadow: 0 0 15px var(--neon-cian);
 }
 
-/* --- CARRUSEL DINÁMICO --- */
+/* --- CARRUSEL HOLOGRÁFICO --- */
 .carrusel-contenedor {
     position: relative;
     max-width: 1200px;
-    height: 450px;
-    margin: 2rem auto;
+    height: 400px;
+    margin: 2.5rem auto;
     overflow: hidden;
-    border-radius: 12px;
-    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+    border-radius: 16px;
+    border: 1px solid var(--border-futurista);
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.1);
 }
 
+/* Oculta los slides por defecto para que no se amontonen las letras */
 .carrusel-slide {
     display: none;
     width: 100%;
@@ -90,6 +111,7 @@ body {
     position: relative;
 }
 
+/* Muestra únicamente el slide que tiene la clase active desde tu JavaScript */
 .carrusel-slide.active {
     display: block;
 }
@@ -98,6 +120,7 @@ body {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    filter: brightness(0.6) contrast(1.1);
 }
 
 .carrusel-texto {
@@ -105,151 +128,44 @@ body {
     bottom: 0;
     left: 0;
     right: 0;
-    background: linear-gradient(transparent, rgba(0,0,0,0.8));
-    color: var(--blanco);
-    padding: 2.5rem 2rem 1.5rem 2rem;
+    background: linear-gradient(transparent, rgba(6, 6, 19, 0.95));
+    padding: 3rem 2.5rem 2rem 2.5rem;
 }
 
 .carrusel-texto h2 {
-    font-size: 2rem;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.2rem;
+    color: var(--neon-cian);
     margin-bottom: 0.5rem;
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
 }
 
 .carrusel-btn {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background-color: rgba(255,255,255,0.7);
-    border: none;
-    padding: 1rem;
-    font-size: 1.2rem;
-    font-weight: bold;
-    cursor: pointer;
-    border-radius: 50%;
-    transition: background 0.3s;
+    background-color: rgba(18, 18, 53, 0.8);
+    border: 1px solid var(--neon-cian);
+    color: var(--neon-cian);
     width: 45px;
     height: 45px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.carrusel-btn:hover {
-    background-color: var(--blanco);
-}
-
-.carrusel-btn.prev { left: 1rem; }
-.carrusel-btn.next { right: 1rem; }
-
-/* --- FORMULARIOS DE AUTENTICACIÓN --- */
-.auth-pagina {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 85vh;
-}
-
-.auth-card {
-    background-color: var(--blanco);
-    padding: 2.5rem;
-    border-radius: 12px;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
-    width: 100%;
-    max-width: 420px;
-    border: 1px solid #e2e8f0;
-}
-
-.auth-card h2 {
-    color: var(--primario);
-    text-align: center;
-    margin-bottom: 0.5rem;
-    font-size: 1.75rem;
-}
-
-.auth-card p {
-    color: #64748b;
-    text-align: center;
-    font-size: 0.9rem;
-    margin-bottom: 2rem;
-}
-
-.grupo-input {
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 1.25rem;
-}
-
-.grupo-input label {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: #475569;
-    margin-bottom: 0.5rem;
-}
-
-.grupo-input input {
-    padding: 0.75rem;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    outline: none;
-    font-size: 0.95rem;
-    transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.grupo-input input:focus {
-    border-color: var(--secundario);
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
-}
-
-.btn-auth {
-    background-color: var(--exito);
-    color: var(--blanco);
-    width: 100%;
-    padding: 0.85rem;
-    border: none;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: bold;
     cursor: pointer;
-    transition: background 0.3s;
-    margin-top: 0.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+    z-index: 10; /* Asegura que los botones queden arriba */
+}
+.carrusel-btn:hover {
+    background-color: var(--neon-cian);
+    color: #000;
+    box-shadow: 0 0 15px var(--neon-cian);
 }
 
-.btn-auth:hover {
-    background-color: #059669;
-}
-
-.btn-auth.btn-login {
-    background-color: var(--secundario);
-}
-
-.btn-auth.btn-login:hover {
-    background-color: #2563eb;
-}
-
-/* --- ALERTAS --- */
-.alerta {
-    padding: 0.75rem 1rem;
-    border-radius: 8px;
-    font-size: 0.875rem;
-    margin-bottom: 1.25rem;
-    display: none;
-    font-weight: 500;
-}
-
-.alerta-error {
-    background-color: #fef2f2;
-    color: var(--error);
-    border: 1px solid #fee2e2;
-}
-
-.alerta-exito {
-    background-color: #f0fdf4;
-    color: var(--exito);
-    border: 1px solid #bbf7d0;
-}
 
 /* ==========================================================================
-    SECCIÓN DE TIENDA ELECTROWAVE (CATÁLOGO Y CARRITO)
+    CATÁLOGO DE PRODUCTOS 
    ========================================================================== */
 .contenedor-tienda {
     display: flex;
@@ -259,9 +175,7 @@ body {
     gap: 2rem;
 }
 
-.seccion-productos {
-    flex: 3;
-}
+.seccion-productos { flex: 3; }
 
 .grid-productos {
     display: grid;
@@ -269,96 +183,115 @@ body {
     gap: 2rem;
 }
 
+/* Tarjeta Estilo Cyber-Pod */
 .card-producto {
-    background: #ffffff;
-    border-radius: 16px;
+    background: var(--bg-tarjeta);
+    border-radius: 14px;
     overflow: hidden;
-    border: 1px solid #e2e8f0;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    position: relative;
+}
+
+/* Línea de luz decorativa superior */
+.card-producto::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--neon-cian), var(--neon-rosa));
+    opacity: 0.5;
+    transition: 0.3s;
 }
 
 .card-producto:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 12px 30px rgba(59, 130, 246, 0.15);
-    border-color: rgba(59, 130, 246, 0.3);
+    transform: translateY(-7px);
+    border-color: var(--neon-cian);
+    box-shadow: 0 0 25px rgba(0, 240, 255, 0.25);
 }
+
+.card-producto:hover::before { opacity: 1; }
 
 .card-producto img {
     width: 100%;
-    height: 210px;
+    height: 220px;
     object-fit: cover;
-    transition: transform 0.5s;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform 0.5s ease;
 }
+.card-producto:hover img { transform: scale(1.04); }
 
-.card-producto:hover img {
-    transform: scale(1.03);
-}
-
-.info-producto {
-    padding: 1.5rem;
-}
+.info-producto { padding: 1.5rem; }
 
 .info-producto h3 {
-    margin-bottom: 0.5rem;
-    font-size: 1.25rem;
-    color: #0f172a;
+    font-size: 1.35rem;
     font-weight: 700;
+    color: var(--texto-principal);
+    letter-spacing: 0.5px;
+    margin-bottom: 0.6rem;
 }
 
 .info-producto p {
-    color: #64748b;
-    font-size: 0.9rem;
-    height: 40px;
+    color: var(--texto-mutado);
+    font-size: 0.95rem;
+    line-height: 1.4;
+    height: 42px;
     overflow: hidden;
     margin-bottom: 1.2rem;
-    line-height: 1.4;
 }
 
 .precio-producto {
-    font-size: 1.5rem;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.4rem;
     font-weight: 800;
-    color: #2563eb;
+    color: var(--neon-cian);
+    text-shadow: 0 0 5px rgba(0, 240, 255, 0.3);
     margin-bottom: 1.2rem;
-    display: flex;
-    align-items: center;
 }
 
+/* Botones con carga de energía */
 .btn-agregar {
-    background: var(--azul-electric);
+    background: transparent;
     color: #ffffff;
-    border: none;
+    border: 1px solid var(--neon-rosa);
     width: 100%;
     padding: 0.85rem;
-    border-radius: 10px;
-    font-weight: bold;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
     cursor: pointer;
-    transition: all 0.2s ease;
-    box-shadow: 0 4px 12 rgba(59, 130, 246, 0.2);
+    transition: all 0.3s ease;
+    box-shadow: inset 0 0 10px rgba(255, 0, 127, 0.1);
 }
 
 .btn-agregar:hover {
-    background: #1d4ed8;
-    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35);
+    background: var(--neon-rosa);
+    color: #ffffff;
+    box-shadow: 0 0 20px var(--neon-rosa);
     transform: translateY(-1px);
 }
 
+/* --- BARRA DE COMPRAS LATERIAL --- */
 .seccion-carrito {
     flex: 1;
-    background: #ffffff;
+    background: var(--bg-tarjeta);
     padding: 1.75rem;
-    border-radius: 16px;
-    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    border: 1px solid var(--border-futurista);
     height: fit-content;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.05);
 }
 
 .seccion-carrito h2 {
-    border-bottom: 2px solid #f1f5f9;
-    padding-bottom: 0.75rem;
+    font-family: 'Orbitron', sans-serif;
+    color: var(--texto-principal);
+    font-size: 1.3rem;
+    border-bottom: 1px solid var(--border-futurista);
+    padding-bottom: 0.8rem;
     margin-bottom: 1.25rem;
-    font-size: 1.4rem;
-    color: #0f172a;
+    letter-spacing: 1px;
 }
 
 .item-carrito {
@@ -367,105 +300,148 @@ body {
     align-items: center;
     margin-bottom: 1rem;
     padding-bottom: 0.75rem;
-    border-bottom: 1px dashed #e2e8f0;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
 }
 
 .item-carrito h4 {
-    font-size: 0.95rem;
-    color: #334155;
+    font-size: 1rem;
+    color: var(--texto-principal);
 }
 
 .total-contenedor {
-    font-size: 1.35rem;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.3rem;
     font-weight: 800;
     display: flex;
     justify-content: space-between;
     margin-top: 1.5rem;
     padding-top: 1rem;
-    border-top: 2px solid #f1f5f9;
-    color: #0f172a;
+    border-top: 1px solid var(--border-futurista);
+    color: var(--neon-cian);
 }
 
 /* ==========================================================================
-    MODAL DE PAGO (PASARELA PREMIUM )
+    FORMULARIOS DE AUTENTICACIÓN CLÁSICOS INTEGRADOS
    ========================================================================== */
-.modal-pago {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(15, 23, 42, 0.6); 
-    backdrop-filter: blur(8px);        
+.auth-pagina {
+    display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 1000;
-    animation: fadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    min-height: 80vh;
 }
 
-.modal-contenido {
-    background-color: #0f172a !important; 
-    color: #ffffff !important;
+.auth-card {
+    background-color: var(--bg-tarjeta);
     padding: 2.5rem;
-    border-radius: 20px;
+    border-radius: 16px;
+    border: 1px solid var(--border-futurista);
+    box-shadow: 0 0 35px rgba(0, 240, 255, 0.1);
     width: 100%;
-    max-width: 480px;
-    border: 1px solid #334155;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    max-width: 420px;
 }
 
-.modal-contenido h2 {
-    color: #3b82f6 !important;
-    font-weight: 800;
-    font-size: 1.8rem;
-    margin-bottom: 0.25rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+.auth-card h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--texto-principal);
+    margin-bottom: 0.5rem;
+    font-size: 1.6rem;
+    letter-spacing: 1px;
 }
 
-.modal-contenido p {
-    color: #94a3b8 !important; 
+.auth-card p {
+    color: var(--texto-mutado);
     font-size: 0.95rem;
     margin-bottom: 2rem;
 }
 
-.modal-contenido .grupo-input {
-    margin-bottom: 1.5rem;
+.grupo-input {
     display: flex;
     flex-direction: column;
+    margin-bottom: 1.4rem;
 }
 
-.modal-contenido .grupo-input label {
-    display: block;
-    margin-bottom: 0.6rem;
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: #cbd5e1 !important; 
+.grupo-input label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--neon-cian);
     text-transform: uppercase;
-    letter-spacing: 0.75px;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
 }
 
-.modal-contenido .grupo-input input,
-.modal-contenido .grupo-input select {
-    width: 100%; 
-    padding: 0.85rem 1rem;
-    border-radius: 10px;
-    border: 1px solid #334155 !important;
-    background-color: #1e293b !important; 
-    color: #ffffff !important;            
-    font-size: 0.95rem;
-    transition: all 0.2s ease;
-    box-sizing: border-box;
+.grupo-input input, .grupo-input select {
+    padding: 0.8rem 1rem;
+    background: var(--bg-input);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: #fff;
+    font-size: 1rem;
     outline: none;
+    transition: 0.3s;
 }
 
-.modal-contenido .grupo-input input:focus,
-.modal-contenido .grupo-input select:focus {
-    border-color: #3b82f6 !important;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
-    background-color: #0f172a !important;
+.grupo-input input:focus, .grupo-input select:focus {
+    border-color: var(--neon-cian);
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.3);
+}
+
+.btn-auth {
+    width: 100%;
+    padding: 0.9rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+    color: #000000;
+    background-color: var(--neon-verde);
+    box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
+}
+.btn-auth:hover {
+    box-shadow: 0 0 25px var(--neon-verde);
+    transform: translateY(-1px);
+}
+
+.btn-auth.btn-login {
+    background-color: var(--neon-cian);
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+}
+.btn-auth.btn-login:hover {
+    box-shadow: 0 0 25px var(--neon-cian);
+}
+
+/* ==========================================================================
+                                PASARELA DE PAGO MODAL
+   ========================================================================== */
+.modal-pago {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(3, 3, 19, 0.8);
+    backdrop-filter: blur(10px);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal-contenido {
+    background-color: var(--bg-tarjeta) !important;
+    padding: 2.5rem;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 480px;
+    border: 1px solid var(--neon-cian);
+    box-shadow: 0 0 40px rgba(0, 240, 255, 0.2);
+}
+
+.modal-contenido h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--neon-cian) !important;
+    font-size: 1.7rem;
+    margin-bottom: 0.5rem;
 }
 
 .fila-tres-columnas {
@@ -474,47 +450,35 @@ body {
     gap: 1rem;
     margin-bottom: 2rem;
 }
-
-.fila-tres-columnas .grupo-input {
-    margin-bottom: 0; 
-}
+.fila-tres-columnas .grupo-input { margin-bottom: 0; }
 
 .btn-premium-pago {
     width: 100%;
     padding: 0.9rem;
     border: none;
-    border-radius: 10px;
+    border-radius: 8px;
     font-weight: 700;
     font-size: 1rem;
+    text-transform: uppercase;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: 0.3s;
+    color: #000;
     margin-bottom: 0.75rem;
-    color: #ffffff;
 }
+.btn-premium-pago.exito { background: var(--neon-verde); box-shadow: 0 0 15px var(--neon-verde); }
+.btn-premium-pago.exito:hover { box-shadow: 0 0 25px var(--neon-verde); }
 
-.btn-premium-pago.exito {
-    background: #10b981;
-    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
-}
+.btn-premium-pago.error { background: var(--neon-rojo); color: #fff; box-shadow: 0 0 15px var(--neon-rojo); }
+.btn-premium-pago.error:hover { box-shadow: 0 0 25px var(--neon-rojo); }
 
-.btn-premium-pago.exito:hover {
-    background: #059669;
-    transform: translateY(-1px);
-    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+/* --- ALERTAS --- */
+.alerta {
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    margin-bottom: 1.25rem;
+    display: none;
+    font-weight: 600;
 }
-
-.btn-premium-pago.error {
-    background: #ef4444;
-    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
-}
-
-.btn-premium-pago.error:hover {
-    background: #dc2626;
-    transform: translateY(-1px);
-    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: scale(0.96); }
-    to { opacity: 1; transform: scale(1); }
-}
+.alerta-error { background-color: rgba(255, 51, 51, 0.15); color: #ff5555; border: 1px solid var(--neon-rojo); }
+.alerta-exito { background-color: rgba(57, 255, 20, 0.15); color: var(--neon-verde); border: 1px solid var(--neon-verde); }
