@@ -1,11 +1,13 @@
 const API_LOGIN_URL = 'http://127.0.0.1:3000/api/auth/login';
 
-document.getElementById('formulario-login').addEventListener('submit', async (e) => {
+// Corregido: Ahora busca 'loginForm' que es el ID real de tu formulario HTML
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
     e.preventDefault();
 
+    // Corregido: Mapeados los IDs correctos ('email', 'password' y 'alerta')
     const email = document.getElementById('email').value;
-    const contrasena = document.getElementById('contrasena').value;
-    const mensajeError = document.getElementById('mensaje-error');
+    const contrasena = document.getElementById('password').value; 
+    const mensajeError = document.getElementById('alerta');
 
     if (mensajeError) mensajeError.style.display = 'none';
 
